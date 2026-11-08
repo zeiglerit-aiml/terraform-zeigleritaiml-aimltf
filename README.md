@@ -22,3 +22,9 @@ When reusable modules are extracted, this repository should contain versioned, i
 Each module must include provider/version constraints, typed variables, outputs, examples, validation, security notes, and a documented state/upgrade strategy. Add Terraform formatting, validation, static security scanning, and tests before publishing a module version.
 
 Until a module is implemented and tested, keep this repository as a placeholder rather than copying application-specific Terraform into it.
+
+## Portfolio ownership
+
+Shared reusable Terraform modules only. Application-specific infrastructure remains in its owning application/platform repository; this repository is currently a documented placeholder.
+
+Account-wide ownership, consolidation decisions, and repository status are maintained in the [WSP portfolio repository catalog](https://github.com/zeiglerit-aiml/WSP_Integrated_AI_SDLC_GVC_pl/blob/main/REPOSITORY_CATALOG.md).
