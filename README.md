@@ -1,30 +1,51 @@
-# Terraform — reusable infrastructure module workspace
+# Neural Network Build Platform — Terraform
 
-## Current status
+A generic, white-label Terraform project for preparing an existing Kubernetes cluster (including Azure Kubernetes Service) to host neural-network and deep-learning build workloads.
 
-This repository currently contains no Terraform modules, root configurations, provider constraints, tests, or deployment workflows. It is a reserved workspace, not a deployable infrastructure project.
+## Project layout
 
-Terraform code currently lives with the applications and platform examples that own their deployment lifecycle. Do not assume this repository is the source of truth for those configurations.
+- `modules/neural-weight-build-platform/` — reusable Terraform module.
+- `examples/aks/` — root deployment example for an existing AKS cluster.
+- `docs/architecture.svg` — platform architecture overview.
 
-## Intended purpose
+The reusable module provisions a namespace, restricted worker service account, resource quota, shared artifact PVC, and configurable Python, Rust, and C++ worker Deployments. The example composes the module for AKS. This demonstrates a complete Terraform project rather than only a module directory.
 
-When reusable modules are extracted, this repository should contain versioned, independently tested modules such as:
+## Scope and boundaries
 
-- cloud identity and workload federation
-- network foundations and private connectivity
-- Kubernetes cluster foundations
-- artifact registries and storage
-- observability foundations
-- policy and security integration
+- The module targets an **existing** Kubernetes cluster. It does not create AKS, node pools, virtual networks, or other Azure infrastructure.
+- Kubernetes schedules worker pods onto eligible existing nodes. No node names, pools, or placement assumptions are hardcoded.
+- The default shared volume uses the `azurefile-csi` StorageClass and `ReadWriteMany`; verify that this class exists and is enabled in the target cluster.
+- Worker containers are long-running toolchain environments, not a job queue, compiler service, or model trainer. Replace the sample images with reviewed, application-specific images before production use.
+- Terraform creates the execution foundation. Training, neural-weight generation, model validation, and artifact publishing are workload responsibilities.
+- The example does not configure GPU scheduling. Add GPU resource requests, node selectors/tolerations, and suitable images only when the target cluster has compatible GPU capacity.
 
-## Contribution requirements
+## Deploy to an existing AKS cluster
 
-Each module must include provider/version constraints, typed variables, outputs, examples, validation, security notes, and a documented state/upgrade strategy. Add Terraform formatting, validation, static security scanning, and tests before publishing a module version.
+1. Authenticate to Azure and obtain Kubernetes credentials:
 
-Until a module is implemented and tested, keep this repository as a placeholder rather than copying application-specific Terraform into it.
+   ```bash
+   az login
+   az aks get-credentials --resource-group <resource-group> --name <cluster-name>
+   ```
 
-## Portfolio ownership
+2. Change to `examples/aks`.
+3. Initialize and inspect:
 
-Shared reusable Terraform modules only. Application-specific infrastructure remains in its owning application/platform repository; this repository is currently a documented placeholder.
+   ```bash
+   terraform init
+   terraform fmt -check -recursive
+   terraform validate
+   terraform plan
+   ```
 
-Account-wide ownership, consolidation decisions, and repository status are maintained in the [WSP portfolio repository catalog](https://github.com/zeiglerit-aiml/WSP_Integrated_AI_SDLC_GVC_pl/blob/main/REPOSITORY_CATALOG.md).
+4. Review the plan, then run `terraform apply` only when the proposed resources and costs are understood.
+
+To remove resources managed by this example, run `terraform destroy` from the same directory after reviewing the destroy plan.
+
+## Configuration
+
+The module exposes worker image references, replica counts, namespace, storage class and size, CPU/memory requests and limits, and additional labels. Pin production images by immutable digest and use an approved image registry.
+
+## Validation status
+
+The project is a reusable deployment baseline. A successful Terraform initialization, validation, plan, or AKS apply is not implied by this repository commit. Run those checks in the intended environment before deployment.

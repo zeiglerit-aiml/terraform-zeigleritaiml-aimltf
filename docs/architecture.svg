@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Neural Network Build Platform Architecture</title>
+  <desc id="desc">A generic CI/CD pipeline builds Python, Rust and C++ worker images. Terraform provisions a Kubernetes execution foundation on an existing Azure Kubernetes Service cluster. Kubernetes schedules workers and build workloads, which produce model checkpoints, weight artifacts and validation metadata.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#aebdce;stroke-width:2;rx:16}
+      .heading{font:700 21px Arial,sans-serif;fill:#14243a}
+      .body{font:15px Arial,sans-serif;fill:#34445b}
+      .small{font:13px Arial,sans-serif;fill:#52627a}
+      .label{font:700 15px Arial,sans-serif;fill:#18324f}
+      .blue{fill:#eaf3ff;stroke:#6b9ed6}.gold{fill:#fff6e5;stroke:#d5a64a}
+      .green{fill:#eaf8f1;stroke:#6caa8b}.purple{fill:#f2edff;stroke:#9a83d1}
+      .arrow{stroke:#60758f;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#60758f"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1200" height="760"/>
+  <text x="600" y="42" text-anchor="middle" class="heading" style="font-size:27px">Neural Network Build Platform</text>
+  <text x="600" y="70" text-anchor="middle" class="small">Generic, white-label infrastructure architecture · Azure Kubernetes Service</text>
+
+  <rect class="panel blue" x="60" y="100" width="1080" height="105"/>
+  <text x="90" y="137" class="heading">Source and CI/CD</text>
+  <text x="90" y="166" class="body">Source → tests → build worker images → scan and publish versioned artifacts</text>
+  <rect class="panel" x="700" y="119" width="125" height="60"/>
+  <text x="762" y="155" text-anchor="middle" class="label">Python</text>
+  <rect class="panel" x="850" y="119" width="125" height="60"/>
+  <text x="912" y="155" text-anchor="middle" class="label">Rust</text>
+  <rect class="panel" x="1000" y="119" width="110" height="60"/>
+  <text x="1055" y="155" text-anchor="middle" class="label">C++</text>
+
+  <path class="arrow" d="M600 205 V250"/>
+  <rect class="panel gold" x="60" y="260" width="1080" height="112"/>
+  <text x="90" y="298" class="heading">Terraform infrastructure modules</text>
+  <text x="90" y="328" class="body">Foundation module: namespace, resource quota, worker service account and shared artifact volume</text>
+  <text x="90" y="352" class="body">Worker-pool module: configurable Python, Rust and C++ Kubernetes Deployments</text>
+
+  <path class="arrow" d="M600 372 V417"/>
+  <rect class="panel green" x="60" y="427" width="1080" height="170"/>
+  <text x="90" y="463" class="heading">Azure Kubernetes Service — existing cluster</text>
+  <rect class="panel" x="95" y="485" width="290" height="82"/>
+  <text x="240" y="516" text-anchor="middle" class="label">Python worker</text>
+  <text x="240" y="542" text-anchor="middle" class="small">ML orchestration / execution</text>
+  <rect class="panel" x="455" y="485" width="290" height="82"/>
+  <text x="600" y="516" text-anchor="middle" class="label">Rust worker</text>
+  <text x="600" y="542" text-anchor="middle" class="small">Systems processing / build tasks</text>
+  <rect class="panel" x="815" y="485" width="290" height="82"/>
+  <text x="960" y="516" text-anchor="middle" class="label">C++ worker</text>
+  <text x="960" y="542" text-anchor="middle" class="small">Native compilation / compute kernels</text>
+  <text x="600" y="586" text-anchor="middle" class="small">Kubernetes scheduler places pods on eligible existing nodes</text>
+
+  <path class="arrow" d="M600 597 V635"/>
+  <rect class="panel purple" x="190" y="645" width="820" height="82"/>
+  <text x="600" y="678" text-anchor="middle" class="heading">Neural network build outputs</text>
+  <text x="600" y="704" text-anchor="middle" class="body">Model checkpoints · weight artifacts · metadata · validation evidence</text>
+</svg>
